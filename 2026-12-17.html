@@ -54,69 +54,145 @@
       transition: width 0.1s linear;
     }
     .hero-banner {
-      background: linear-gradient(135deg, var(--lit-start) 0%, var(--lit-end) 100%);
-      color: #FFFFFF;
-      padding: 36px 20px 30px;
-      text-align: center;
+      background: var(--bg);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 20px 26px;
     }
     .hero-inner {
-      max-width: 960px;
+      max-width: 1077px;
       margin: 0 auto;
     }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.16);
-      padding: 4px 12px;
-      border-radius: 999px;
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 12px;
     }
-    .hero-title {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 4vw, 34px);
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .lit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .lit-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--lit-dot);
+      display: inline-block;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3.6vw, 31px);
+      font-weight: 700;
+      color: var(--text);
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
     .hero-sub {
-      margin: 0 0 20px;
+      margin: 0 0 14px;
       font-size: 14.5px;
-      opacity: 0.92;
-      font-style: italic;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hero-divider {
+      width: 52px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .meta-item {
+      min-width: 0;
+    }
+    .meta-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .meta-value {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
     .btn-primary, .btn-ghost, .tool-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid var(--accent);
     }
     .btn-ghost {
-      background: rgba(255,255,255,0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.28);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .btn-primary:hover, .btn-ghost:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
     /* Sticky mobile top nav */
     .mobile-nav {
@@ -374,13 +450,39 @@
 
   <header class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Féria Privilegiada do Advento — 17 de dezembro (1ª Antífona Maior do «Ó»: Ó Sabedoria ) • Tempo do Advento • 3ª Semana do Advento (Férias Privilegiadas: 17 a 24 de dezembro)</div>
-      <h1 class="hero-title">Quinta-feira, 17 de Dezembro de 2026</h1>
-      <p class="hero-sub">Gn 49,2.8-10 • Sl 71(72),1-2.3-4ab.7-8.17 • Mt 1,1-17 • Cor Roxa</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1CFU02pBAvWFs8qjyGzmEWe6VpRy4ZHAh" target="_blank" rel="noopener">⬇ Baixar PDF A4</a>
+      <div class="hero-top-row">
+        <div class="hero-badges">
+          <span class="badge-pill">Lectio Divina</span>
+          <span class="lit-pill"><span class="lit-pill-dot"></span>Cor Roxa</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://drive.google.com/uc?export=download&amp;id=1CFU02pBAvWFs8qjyGzmEWe6VpRy4ZHAh" target="_blank" rel="noopener">⬇ Baixar PDF A4</a>
 <a class="btn-ghost" href="https://drive.google.com/file/d/1CFU02pBAvWFs8qjyGzmEWe6VpRy4ZHAh/view" target="_blank" rel="noopener">Visualizar no Drive ↗</a>
 <a class="btn-ghost" href="arquivo.html">📚 Edições Anteriores</a>
+        </div>
+      </div>
+
+      <h1 class="hero-title">LITURGIA DIÁRIA — Quinta-feira, 17 de Dezembro de 2026</h1>
+      <p class="hero-sub">Féria Privilegiada do Advento — 17 de dezembro (1ª Antífona Maior do «Ó»: Ó Sabedoria ) • Tempo do Advento • 3ª Semana do Advento (Férias Privilegiadas: 17 a 24 de dezembro)</p>
+      <div class="hero-divider"></div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Data Civil</span>
+          <span class="meta-value">17/12/2026 • Quinta-feira</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tempo Litúrgico</span>
+          <span class="meta-value">Tempo do Advento • 3ª Semana do Advento (Férias Privilegiadas: 17 a 24 de dezembro)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Ciclos &amp; Cor Litúrgica</span>
+          <span class="meta-value">Dominical: Ano B (2026/2027) • Ferial: Ano I (Ciclo próprio de 17 a 24 de dezembro) • Cor: Roxo</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Leituras do Dia</span>
+          <span class="meta-value">Gn 49,2.8-10 • Sl 71(72),1-2.3-4ab.7-8.17 • Mt 1,1-17</span>
+        </div>
       </div>
     </div>
   </header>
